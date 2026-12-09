@@ -83,8 +83,14 @@ def compute_positional_div_term(d_model):
     exponents = -even_indices/d_model
     return 10000.0**exponents
 
-# Step 9 - build_position_index_column (not yet solved)
-# TODO: implement
+# Step 9 - build_position_index_column
+import torch
+
+def build_position_index_column(max_len):
+    """Return a (max_len, 1) float tensor of [0, 1, ..., max_len-1]."""
+    # TODO: build a column vector of position indices from 0 to max_len-1
+    positions = torch.arange(max_len,dtype = torch.float32)
+    return positions.unsqueeze(1)
 
 # Step 10 - fill_even_indices_with_sin (not yet solved)
 # TODO: implement
