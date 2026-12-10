@@ -302,8 +302,19 @@ def merge_heads_and_project_output(context, w_o, b_o):
     out = apply_linear_projection(x,w_o,b_o)
     return out
 
-# Step 31 - assemble_multi_head_attention_forward (not yet solved)
-# TODO: implement
+# Step 31 - assemble_multi_head_attention_forward
+def assemble_multi_head_attention_forward(query, key, value, w_q, w_k, w_v, w_o, num_heads, mask=None):
+    # TODO: project Q/K/V, split into heads, run scaled dot-product attention, merge heads, output projection.
+    query = apply_linear_projection(query, w_q, None)
+    key = apply_linear_projection(key, w_k, None)
+    value = apply_linear_projection(value, w_v, None)
+    #先建立三个矩阵
+    q_h,k_h,v_h = split_qkv_into_heads(query,key,value,num_heads)
+    #将三个矩阵拆成多个头，把头维移到序列维前
+    context,_ = scaled_dot_product_attention(q_h,k_h,v_h,mask = mask)
+    # 各头分别算注意力，用权重汇总 V，得到各头的输出
+    return merge_heads_and_project_output(context, w_o, None)
+    # 按 token 拼接各头的输出，再用 w_o 做线性投影
 
 # Step 32 - apply_ffn_first_linear_and_relu (not yet solved)
 # TODO: implement
