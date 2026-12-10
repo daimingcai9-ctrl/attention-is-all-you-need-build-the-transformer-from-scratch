@@ -254,8 +254,14 @@ def merge_heads_back_to_model_dim(multi_head_tensor):
 #     merged = by_token.reshape(batch_size, seq_len, num_heads * d_k)
 #     return merged.contiguous()
 
-# Step 26 - apply_linear_projection (not yet solved)
-# TODO: implement
+# Step 26 - apply_linear_projection
+def apply_linear_projection(x, weight, bias):
+    # TODO: return x @ weight^T + bias (bias may be None) with shape (..., out_features)
+    weight_trans = weight.transpose(0,1)
+    out = x @ weight_trans
+    if bias is not None:
+        out = x @ weight_trans + bias
+    return out
 
 # Step 27 - project_to_query_key_value (not yet solved)
 # TODO: implement
