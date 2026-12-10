@@ -247,6 +247,12 @@ def merge_heads_back_to_model_dim(multi_head_tensor):
     B,num_heads,L,d_k = multi_head_tensor.shape
     by_token = multi_head_tensor.transpose(1,2).contiguous()
     return by_token.view(B,L,num_heads * d_k)
+# def merge_heads_back_to_model_dim(multi_head_tensor):
+#     batch_size, num_heads, seq_len, d_k = multi_head_tensor.shape
+
+#     by_token = multi_head_tensor.transpose(1, 2)
+#     merged = by_token.reshape(batch_size, seq_len, num_heads * d_k)
+#     return merged.contiguous()
 
 # Step 26 - apply_linear_projection (not yet solved)
 # TODO: implement
