@@ -331,8 +331,12 @@ def apply_ffn_second_linear(hidden, w2, b2):
     projected = hidden @ w2  # 把每个 token 的特征从 d_ff 维投影回 d_model 维
     return projected + b2    # 给每个 token 的输出加上同一个偏置向量
 
-# Step 34 - position_wise_feed_forward_network (not yet solved)
-# TODO: implement
+# Step 34 - position_wise_feed_forward_network
+def position_wise_feed_forward_network(x, w1, b1, w2, b2):
+    # TODO: compose the two FFN linears with a ReLU in between, returning shape (B, T, d_model).
+    hidden = apply_ffn_first_linear_and_relu(x,w1,b1)
+    out = apply_ffn_second_linear(hidden,w2,b2)
+    return out
 
 # Step 35 - compute_layer_norm_mean_and_variance (not yet solved)
 # TODO: implement
