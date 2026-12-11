@@ -348,8 +348,18 @@ def compute_layer_norm_mean_and_variance(x):
     variance = squared_deviations.mean(dim=-1,keepdim=True)
     return mean,variance
 
-# Step 36 - normalize_and_scale_with_gamma_beta (not yet solved)
-# TODO: implement
+# Step 36 - normalize_and_scale_with_gamma_beta
+import torch
+
+def normalize_and_scale_with_gamma_beta(x, gamma, beta, eps=1e-5):
+    mean, variance = compute_layer_norm_mean_and_variance(x)  
+    # 调用第 35 题，求每个 token 的统计量
+    denominator = torch.sqrt(variance + eps) 
+    # 算分母，方差先加 eps 再开方，避免分母为 0
+    normalized = (x - mean) / denominator
+    # 每个特征减去本 token 的均值，再除以分母
+    return gamma * normalized + beta                        
+    # 每个通道乘自己的 gamma，再加自己的 beta
 
 # Step 37 - apply_residual_add_and_norm (not yet solved)
 # TODO: implement
